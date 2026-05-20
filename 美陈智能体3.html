@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>美陈古月智能体 · 设计总监版 | 全风格覆盖</title>
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --card-bg: #242424;
+      --gold: #c9a45c;
+      --gold-light: #e0c88a;
+      --red: #b03a2e;
+      --text: #f0ead6;
+      --text-secondary: #b8b0a0;
+      --border: #3d3a32;
+      --panel-bg: #2a2a26;
+      --input-bg: #1e1e1c;
+      --font-heading: 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif;
+      --font-body: 'PingFang SC', 'Microsoft YaHei', '楷体', serif;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: radial-gradient(circle at 20% 30%, #2a2318 0%, #1a1714 80%);
+      font-family: var(--font-body);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .generator-card {
+      max-width: 1760px;
+      width: 100%;
+      background: rgba(36,36,34,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 48px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,164,92,0.25);
+      overflow: hidden;
+      border: 1px solid rgba(74,63,46,0.6);
+    }
+    .header {
+      background: linear-gradient(135deg, rgba(45,33,22,0.9) 0%, rgba(59,40,32,0.9) 100%);
+      padding: 22px 36px 16px;
+      border-bottom: 1px solid rgba(201,164,92,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      background: linear-gradient(180deg, #f5e7c6 0%, #c9a45c 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      font-family: var(--font-heading);
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #cfc3a6;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 1.5px;
+      background: rgba(201,164,92,0.08);
+      padding: 7px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(201,164,92,0.35);
+    }
+    .project-desc-frame {
+      background: rgba(20,18,14,0.8);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(201,164,92,0.45);
+      border-radius: 22px;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(201,164,92,0.08), 0 6px 16px rgba(0,0,0,0.5);
+    }
+    .frame-item { display: flex; align-items: baseline; gap: 8px; }
+    .frame-label { font-size: 11px; color: #9b927a; letter-spacing: 1px; text-transform: uppercase; }
+    .frame-value { font-size: 20px; font-weight: 600; color: #ecd69b; letter-spacing: 2px; font-family: var(--font-heading); border-bottom: 2px dashed rgba(201,164,92,0.45); padding-bottom: 2px; }
+    .main { display: flex; flex-wrap: wrap; }
+    .input-section {
+      flex: 1; min-width: 460px;
+      background: rgba(42,42,38,0.7); backdrop-filter: blur(12px);
+      padding: 26px 22px; border-right: 1px solid rgba(74,63,46,0.5);
+      display: flex; flex-direction: column; gap: 16px; max-height: 85vh; overflow-y: auto;
+    }
+    .output-section {
+      flex: 1; min-width: 460px;
+      background: rgba(31,30,27,0.7); backdrop-filter: blur(12px);
+      padding: 26px 28px; max-height: 85vh; overflow-y: auto;
+    }
+    .section-title {
+      font-size: 16px; font-weight: 500; color: #ecd69b;
+      padding-bottom: 9px; border-bottom: 1.5px solid rgba(201,164,92,0.35);
+      font-family: var(--font-heading); letter-spacing: 1.6px;
+      display: flex; align-items: center; gap: 7px; margin-bottom: 8px;
+    }
+    .btn-group-label { font-size: 11px; font-weight: 500; color: #c4b393; margin: 6px 0 4px; letter-spacing: 0.7px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 3px; }
+    .opt-btn {
+      padding: 8px 14px; font-size: 11.5px;
+      background: rgba(30,30,28,0.6); backdrop-filter: blur(4px);
+      border: 1px solid rgba(90,80,64,0.7); border-radius: 22px;
+      cursor: pointer; transition: all 0.25s; font-family: var(--font-body);
+      color: #c4b393; white-space: nowrap; user-select: none;
+      letter-spacing: 0.4px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .opt-btn:hover { border-color: #c9a45c; color: #e5c67a; background: rgba(201,164,92,0.12); transform: translateY(-1px); }
+    .opt-btn.selected { background: linear-gradient(135deg, #c9a45c, #b8943a); color: #1e1b16; border-color: #c9a45c; font-weight: 600; box-shadow: 0 0 14px rgba(201,164,92,0.5); }
+    .opt-btn.multi-selected { background: #4a7c59; color: #f0f2e9; border-color: #5a8f68; box-shadow: 0 0 10px rgba(74,124,89,0.5); }
+    .collapse-header {
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 0; user-select: none;
+    }
+    .collapse-header .arrow { transition: transform 0.3s; font-size: 13px; color: #c9a45c; }
+    .collapse-header.open .arrow { transform: rotate(90deg); }
+    .collapse-body { overflow: hidden; max-height: 2000px; transition: max-height 0.4s; }
+    .collapse-body.collapsed { max-height: 0; }
+    .input-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .input-field { flex:1; min-width:130px; }
+    .input-field label { font-size:11px; color:#c4b393; margin-bottom:3px; }
+    .input-field input, .input-field textarea {
+      width:100%; padding:11px 13px; font-size:13.5px;
+      background: rgba(30,30,28,0.8); backdrop-filter: blur(4px);
+      border:1px solid rgba(74,64,48,0.7); border-radius:22px;
+      font-family: var(--font-body); color:#e6ddc5; outline:none; transition:0.25s;
+    }
+    .generate-btn {
+      background: linear-gradient(135deg, #c94f33 0%, #a83524 100%);
+      border:none; width:100%; padding:16px; font-size:21px; font-weight:600;
+      color:#fff6e5; letter-spacing:4.5px; border-radius:38px; cursor:pointer;
+      border-bottom:3px solid var(--gold); text-shadow:1px 1px 3px rgba(0,0,0,0.5);
+      font-family: var(--font-heading); box-shadow: 0 10px 22px rgba(0,0,0,0.4);
+      margin-top: 10px;
+    }
+    .output-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .badge { background:rgba(62,53,36,0.7); color:#e5c67a; padding:7px 20px; border-radius:26px; font-size:14px; font-weight:600; }
+    .prompt-item {
+      background:rgba(43,42,36,0.8); border:1px solid rgba(68,62,47,0.6); border-radius:26px;
+      padding:20px 24px; margin-bottom:12px; transition: all 0.3s;
+    }
+    .prompt-item:hover { border-color:#c9a45c; background:rgba(48,46,39,0.9); }
+    .copy-btn {
+      background:transparent; color:#c9a45c; border:1px solid rgba(201,164,92,0.7);
+      border-radius:22px; padding:7px 18px; cursor:pointer; margin-top:12px;
+    }
+    .extra-output { margin-top:16px; background:rgba(38,36,30,0.7); border-radius:18px; padding:16px 20px; border:1px dashed rgba(74,64,48,0.7); }
+  </style>
+</head>
+<body>
+<div class="generator-card">
+  <div class="header">
+    <div class="header-top">
+      <h1 id="mainTitle">🏮 美陈古月智能体 · 设计总监版</h1>
+      <span class="subtitle" id="subtitleText">正立面视角 · 20组方案 · 全风格覆盖</span>
+    </div>
+    <div class="project-desc-frame">
+      <div class="frame-item">
+        <span class="frame-label">项目描述</span>
+        <span class="frame-value" id="frameProjectDesc">美陈古月智能体</span>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="input-section" id="inputPanel">
+      <div>
+        <div class="section-title"><span>📝</span> 项目描述</div>
+        <textarea id="projectDescInput" placeholder="输入项目描述">美陈古月智能体</textarea>
+      </div>
+
+      <!-- 风格系列 -->
+      <div class="collapse-header open" id="seriesHeader">
+        <span class="section-title"><span>🎨</span> 风格系列</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="seriesBody">
+        <div class="btn-row" id="seriesBtns"></div>
+        <div class="btn-row" id="subStyleBtns" style="margin-top:8px;"></div>
+      </div>
+
+      <!-- 核心元素 -->
+      <div class="collapse-header open" id="elementsHeader">
+        <span class="section-title"><span>🎎</span> 核心元素 (多选)</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="elementsBody">
+        <div class="btn-group-label">吉祥类</div><div class="btn-row" id="elemsJixiang"></div>
+        <div class="btn-group-label">花卉类</div><div class="btn-row" id="elemsFlower"></div>
+        <div class="btn-group-label">民俗类</div><div class="btn-row" id="elemsFolk"></div>
+        <div class="btn-group-label">财富类</div><div class="btn-row" id="elemsWealth"></div>
+        <div class="btn-group-label">打卡互动类</div><div class="btn-row" id="elemsInteractive"></div>
+        <div class="btn-group-label">潮流类</div><div class="btn-row" id="elemsTrendy"></div>
+        <div class="btn-group-label">浪漫类</div><div class="btn-row" id="elemsRomantic"></div>
+        <div class="btn-group-label">儿童/IP类</div><div class="btn-row" id="elemsKids"></div>
+        <div class="btn-group-label">自然生态类</div><div class="btn-row" id="elemsNature"></div>
+        <div class="btn-group-label">科技未来类</div><div class="btn-row" id="elemsTech"></div>
+        <div class="btn-group-label">艺术装置类</div><div class="btn-row" id="elemsArt"></div>
+      </div>
+
+      <!-- 色彩倾向 -->
+      <div class="collapse-header open" id="colorHeader">
+        <span class="section-title"><span>🌈</span> 色彩倾向</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="colorBody">
+        <div class="btn-group-label">新春国潮</div><div class="btn-row" id="colorGuochao"></div>
+        <div class="btn-group-label">高端奢华</div><div class="btn-row" id="colorLuxury"></div>
+        <div class="btn-group-label">科技未来</div><div class="btn-row" id="colorTech"></div>
+        <div class="btn-group-label">糖果梦幻</div><div class="btn-row" id="colorCandy"></div>
+        <div class="btn-group-label">莫兰迪高级灰</div><div class="btn-row" id="colorMorandi"></div>
+        <div class="btn-group-label">基础纯色</div><div class="btn-row" id="colorBasic"></div>
+      </div>
+
+      <!-- 材质选择 -->
+      <div class="collapse-header open" id="materialHeader">
+        <span class="section-title"><span>🔩</span> 材质选择</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="materialBody"><div class="btn-row" id="materialBtns"></div></div>
+
+      <!-- 灯光系统 -->
+      <div class="collapse-header open" id="lightHeader">
+        <span class="section-title"><span>💡</span> 灯光系统</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="lightBody">
+        <div class="btn-row" id="lightBtns"></div>
+        <div class="btn-group-label">动态渐变</div>
+        <div class="btn-row" id="lightGradientBtns"></div>
+      </div>
+
+      <!-- 结构形式 -->
+      <div class="collapse-header open" id="structureHeader">
+        <span class="section-title"><span>🏗️</span> 结构形式</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="structureBody"><div class="btn-row" id="structureBtns"></div></div>
+
+      <!-- 场地背景 -->
+      <div class="collapse-header open" id="venueHeader">
+        <span class="section-title"><span>🏢</span> 场地背景</span><span class="arrow">▶</span>
+      </div>
+      <div class="collapse-body" id="venueBody">
+        <div class="btn-row" id="venueBtns"></div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">✨ 生成 20 组提示词 ✨</button>
+    </div>
+
+    <div class="output-section" id="outputSection">
+      <div class="output-header">
+        <h2>🎐 正立面美陈 · AI绘画提示词</h2>
+        <span class="badge" id="countDisplay">0 / 20</span>
+      </div>
+      <div id="promptsList"><div class="prompt-item" style="text-align:center">🏮 等待生成</div></div>
+      <div class="extra-output" id="extraOutput" style="display:none;">
+        <h4>📋 批量施工摘要</h4>
+        <p id="extraContent"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  // 数据定义
+  const elementLibrary = {
+    jixiang: ['祥云','如意纹','回纹','瑞兽纹','八宝纹','金元宝','铜钱','福袋','福字','财字','招财猫','聚宝盆','玉佩','印章','宫灯','华盖','龙纹','凤纹','麒麟','貔貅','仙鹤','锦鲤','金鱼'],
+    flower: ['牡丹','梅花','兰花','竹子','菊花','荷花','桃花','樱花','山茶花','桂花','银杏叶','枫叶'],
+    folk: ['中国结','灯笼','折扇','油纸伞','剪纸','窗花','舞狮','舞龙','戏曲脸谱','京剧元素','古建筑飞檐','榫卯结构','古风门楼','对联','爆竹','烟花装置'],
+    wealth: ['金币雨','金条','聚财树','发光元宝','财神IP','财神猫','红包墙','招财灯阵','金色瀑布','流金粒子'],
+    interactive: ['发光拱门','巨型礼盒','巨型气球','镜面球','旋转装置','LED互动屏','AI灯光装置','无限镜空间','发光隧道','动态机械花'],
+    trendy: ['国潮IP','赛博中国风','未来灯塔','机械龙','数字祥云','光影水纹','全息投影','裸眼3D','巨型艺术字','悬浮装置'],
+    romantic: ['爱心','羽毛','水晶链','花艺瀑布','欧式雕花','皇冠','白鸽','星河灯','月亮装置','玫瑰墙','香槟塔','蝴蝶','纱幔','水晶球','漂浮花园'],
+    kids: ['熊猫','兔子','小熊','狐狸','恐龙','宇航员','太空飞船','云朵','彩虹','棉花糖','糖果','积木','泡泡球','卡通树','梦幻蘑菇','潮玩雕塑','盲盒IP','Q版人物','二次元元素','机械玩偶','发光公仔'],
+    nature: ['仿真树','苔藓','枯木','绿植墙','花海','水景','瀑布','岩石','云雾','雨林','鹿雕塑','森林精灵','海浪','贝壳','水母','鲸鱼','珊瑚','蓝洞','海豚','海星','气泡灯'],
+    tech: ['科技线条','数据流','光纤灯','几何矩阵','发光圆环','悬浮立方体','AI芯片纹理','星际轨道','能量核心','机械结构','镭射镜面','全息屏','数字粒子','激光矩阵'],
+    art: ['镜面不锈钢','气膜装置','悬浮雕塑','几何艺术体','动态风车','风动装置','镜面球','光影雕塑','巨型字母','艺术拱门','异形结构','参数化曲面']
+  };
+  const colorLibrary = {
+    guochao: [{label:'红金',value:'中国红、金色'},{label:'黑金',value:'黑色、金色'},{label:'朱砂红+鎏金',value:'朱砂红、鎏金'},{label:'中国红+祥云金',value:'中国红、祥云金'},{label:'故宫红+琉璃黄',value:'故宫红、琉璃黄'},{label:'赤金色',value:'赤金、暗红'},{label:'龙鳞金',value:'龙鳞金、深红'},{label:'宫廷蓝金',value:'宝蓝、金色'},{label:'墨绿+古金',value:'墨绿、古金'},{label:'丹霞橙+金',value:'丹霞橙、金色'}],
+    luxury: [{label:'黑金',value:'黑色、金色'},{label:'白金',value:'白色、金色'},{label:'香槟金',value:'香槟金、米白'},{label:'深咖金',value:'深咖、金色'},{label:'酒红金',value:'酒红、金色'},{label:'宝石蓝金',value:'宝石蓝、金色'},{label:'翡翠绿金',value:'翡翠绿、金色'},{label:'银黑',value:'银色、黑色'},{label:'深紫金',value:'深紫、金色'},{label:'暗夜蓝银',value:'暗夜蓝、银色'}],
+    tech: [{label:'电光蓝',value:'电光蓝、银白'},{label:'赛博紫',value:'赛博紫、霓虹青'},{label:'荧光青',value:'荧光青、暗黑'},{label:'激光粉',value:'激光粉、银灰'},{label:'银河银',value:'银河银、深蓝'},{label:'数据蓝',value:'数据蓝、白'},{label:'冰川白',value:'冰川白、青蓝'},{label:'极光渐变',value:'极光绿、紫、蓝'},{label:'蓝紫渐变',value:'蓝紫渐变'},{label:'镭射彩虹',value:'镭射彩虹色'}],
+    candy: [{label:'马卡龙粉',value:'马卡龙粉、奶油白'},{label:'蜜桃橙',value:'蜜桃橙、浅黄'},{label:'奶油黄',value:'奶油黄、白'},{label:'湖水蓝',value:'湖水蓝、白'},{label:'薄荷绿',value:'薄荷绿、白'},{label:'樱花粉',value:'樱花粉、浅紫'},{label:'香芋紫',value:'香芋紫、白'},{label:'云朵白',value:'云朵白、浅蓝'},{label:'糖果彩虹',value:'糖果彩虹色'},{label:'冰淇淋渐变',value:'冰淇淋粉、蓝、黄'}],
+    morandi: [{label:'莫兰迪粉',value:'莫兰迪粉、灰白'},{label:'莫兰迪蓝',value:'莫兰迪蓝、灰'},{label:'莫兰迪绿',value:'莫兰迪绿、灰白'},{label:'雾灰紫',value:'雾灰紫、米白'},{label:'奶咖灰',value:'奶咖灰、白'},{label:'烟灰蓝',value:'烟灰蓝、灰白'},{label:'浅豆沙',value:'浅豆沙、灰'},{label:'米杏色',value:'米杏色、白'},{label:'低饱和橄榄绿',value:'低饱和橄榄绿、灰白'}],
+    basic: [{label:'中国红',value:'中国红'},{label:'帝王黄',value:'帝王黄'},{label:'宝石蓝',value:'宝石蓝'},{label:'孔雀绿',value:'孔雀绿'},{label:'翡翠绿',value:'翡翠绿'},{label:'深海蓝',value:'深海蓝'},{label:'星空黑',value:'星空黑'},{label:'珍珠白',value:'珍珠白'},{label:'奶油白',value:'奶油白'},{label:'雾霾灰',value:'雾霾灰'},{label:'银灰',value:'银灰'},{label:'香槟金',value:'香槟金'}]
+  };
+  const materialList = ['亚克力','镜面不锈钢','拉丝不锈钢','铝板','KT板','PVC','木饰面','发光灯膜','透光布','软膜天花','玻璃钢','树脂','水晶材质','镭射膜','LED屏','雾化玻璃','镜面金属','霓虹灯','气模','仿真花艺','编织材料','竹艺','布艺','纸艺'];
+  const lightList = ['洗墙灯','线性灯','点光源','霓虹灯','发光字','星空灯','水波纹灯','激光灯','动态追光','呼吸灯','光纤灯','氛围投影','互动感应灯','地面投影'];
+  const lightGradientList = ['呼吸渐变','流光渐变','跑马灯渐变','星河流动','水波动态','粒子动态','蓝紫渐变灯','粉紫渐变灯','红橙渐变灯','金橙渐变灯','青蓝渐变灯','极光渐变灯','彩虹渐变灯','日落渐变灯'];
+  const structureList = ['拱门','门楼','中庭吊饰','吊幔','天幕','柱体包装','环形装置','放射结构','对称结构','岛台结构','沉浸式空间','长廊空间','打卡盒子','艺术塔楼','门头式','悬挂式','包围式','巨型装置','模块化装置'];
+  const venueList = ['购物中心外广场','商场中庭挑空区','商业街主入口','酒店大堂背景墙','写字楼前台大厅','社区中心广场','文化街区入口','干净米白纯色背景','深灰纯色背景','深夜蓝纯色背景'];
+  const seriesData = {
+    '国风系': { subs: ['传统吉祥','国潮','新中式','宋式美学','唐风','东方禅意','古典宫廷','非遗风','山海经风','汉服风','戏曲风','水墨风','国风赛博','新年庙会风','宫廷风'] },
+    '商业潮流系': { subs: ['潮玩','朋克','涂鸦','街头艺术','Y2K','解构主义','未来科技','赛博朋克','蒸汽朋克','AI数字艺术','NFT视觉风','现代极简','法式轻奢','INS风','参数化艺术'] },
+    '卡通IP系': { subs: ['卡通','Q版','二次元','泡泡玛特风','治愈系','萌宠系','童话系','儿童互动','动漫IP','盲盒风','乐园风','梦幻童话'] },
+    '艺术装置系': { subs: ['极简艺术','镜面艺术','几何艺术','光影艺术','装置艺术','沉浸式','互动艺术','数字媒体艺术','AI光影','参数化设计','艺术装置风'] },
+    '自然生态系': { subs: ['森林系','花艺系','热带植物','海洋系','星空宇宙','沙漠风','冰雪风','自然疗愈','可持续环保','原木生态'] },
+    '民族文化系': { subs: ['苗族','藏族','蒙古族','傣族','敦煌','西域','少数民族图腾','民俗文化','地域文化'] },
+    '引流型': { subs: ['打卡传播型','互动型','微互动型','商业转化型','快闪活动型','发布会活动型','品牌展示型','夜景灯光型','短视频传播型','小红书出片型','抖音直播型'] }
+  };
+
+  // 状态管理
+  let selectedSeries = '国风系', selectedSubStyle = '传统吉祥';
+  let selectedElements = new Set(['祥云','如意纹','灯笼']);
+  let selectedColor = '中国红、金色', selectedMaterial = '亚克力', selectedLight = '洗墙灯', selectedLightGradient = '呼吸渐变', selectedStructure = '拱门', selectedVenue = '购物中心外广场';
+
+  // DOM元素
+  const projectDescInput = document.getElementById('projectDescInput');
+  const frameProjectDesc = document.getElementById('frameProjectDesc');
+  const mainTitle = document.getElementById('mainTitle');
+  const subtitleText = document.getElementById('subtitleText');
+
+  function updateProjectDesc() {
+    const desc = projectDescInput.value.trim() || '美陈古月智能体';
+    frameProjectDesc.textContent = desc;
+    mainTitle.innerHTML = `🏮 ${desc} <span style="font-size:0.65em;opacity:0.65;">| 设计总监版</span>`;
+    subtitleText.textContent = `正立面视角 · 20组方案 · ${selectedSeries}·${selectedSubStyle}`;
+  }
+  projectDescInput.addEventListener('input', updateProjectDesc);
+
+  function renderMultiBtns(containerId, items, selectedSet, category) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = items.map(item => {
+      const sel = selectedSet.has(item) ? 'multi-selected' : '';
+      return `<button class="opt-btn ${sel}" data-value="${item}" data-category="${category}">${item}</button>`;
+    }).join('');
+  }
+
+  function renderSingleBtns(containerId, items, currentValue, category) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = items.map(item => {
+      const val = item.value || item;
+      const sel = val === currentValue ? 'selected' : '';
+      return `<button class="opt-btn ${sel}" data-value="${val}" data-category="${category}">${item.label || item}</button>`;
+    }).join('');
+  }
+
+  function refreshUI() {
+    updateProjectDesc();
+    document.getElementById('seriesBtns').innerHTML = Object.keys(seriesData).map(s => `<button class="opt-btn ${s===selectedSeries?'selected':''}" data-value="${s}">${s}</button>`).join('');
+    const subs = seriesData[selectedSeries]?.subs || [];
+    document.getElementById('subStyleBtns').innerHTML = subs.map(s => `<button class="opt-btn ${s===selectedSubStyle?'selected':''}" data-value="${s}">${s}</button>`).join('');
+    
+    for (let [cat, items] of Object.entries(elementLibrary)) {
+      const containerId = 'elems' + cat.charAt(0).toUpperCase() + cat.slice(1);
+      renderMultiBtns(containerId, items, selectedElements, cat);
+    }
+    for (let [cat, items] of Object.entries(colorLibrary)) {
+      const containerId = 'color' + cat.charAt(0).toUpperCase() + cat.slice(1);
+      renderSingleBtns(containerId, items, selectedColor, 'color');
+    }
+    renderSingleBtns('materialBtns', materialList, selectedMaterial, 'material');
+    renderSingleBtns('lightBtns', lightList, selectedLight, 'light');
+    renderSingleBtns('lightGradientBtns', lightGradientList, selectedLightGradient, 'lightGradient');
+    renderSingleBtns('structureBtns', structureList, selectedStructure, 'structure');
+    renderSingleBtns('venueBtns', venueList, selectedVenue, 'venue');
+    bindEvents();
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.opt-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const val = this.dataset.value;
+        const cat = this.dataset.category;
+        if (cat && elementLibrary[cat]) {
+          if (selectedElements.has(val)) selectedElements.delete(val);
+          else selectedElements.add(val);
+        } else if (cat === 'color') selectedColor = val;
+        else if (cat === 'material') selectedMaterial = val;
+        else if (cat === 'light') selectedLight = val;
+        else if (cat === 'lightGradient') selectedLightGradient = val;
+        else if (cat === 'structure') selectedStructure = val;
+        else if (cat === 'venue') selectedVenue = val;
+        else if (val && seriesData[val]) { selectedSeries = val; selectedSubStyle = seriesData[val].subs[0]; }
+        else if (val && seriesData[selectedSeries]?.subs.includes(val)) selectedSubStyle = val;
+        refreshUI();
+      });
+    });
+    document.querySelectorAll('.collapse-header').forEach(h => {
+      h.addEventListener('click', function() {
+        this.classList.toggle('open');
+        const body = this.nextElementSibling;
+        if (body) body.classList.toggle('collapsed');
+      });
+    });
+  }
+
+  function generatePrompts() {
+    const desc = projectDescInput.value.trim() || '美陈古月智能体';
+    const elemArr = Array.from(selectedElements);
+    const mainElem = elemArr.slice(0,6).join('、') || '祥云';
+    const dims = `装置总宽度10.0米，高度5.63米，严格16:9宽屏比例`;
+    const designs = [
+      {name:'牌楼迎祥',desc:`仿古牌楼造型，融合${mainElem}元素，中央鎏金牌匾"${desc}"`,mat:selectedMaterial,lit:selectedLight},
+      {name:'画卷纳福',desc:`巨型画卷展开，满印${mainElem}图案，亚克力发光字"${desc}"`,mat:'UV喷绘PVC',lit:selectedLightGradient},
+      {name:'宫灯连廊',desc:`宫灯连排，镂空${mainElem}，突出"${desc}"`,mat:'金属骨架+亚克力',lit:selectedLight},
+      {name:'窗棂格韵',desc:`窗棂格栅贴金箔${mainElem}，发光字"${desc}"`,mat:'木质格栅+金箔',lit:'背光柔光'},
+      {name:'流云飘带',desc:`${mainElem}飘带造型，托起"${desc}"`,mat:'PVC雕刻',lit:selectedLightGradient},
+      {name:'如意连环',desc:`${mainElem}形底板错落，黄铜字"${desc}"`,mat:'PVC+黄铜',lit:'侧光勾勒'},
+      {name:'编钟古韵',desc:`编钟浮雕${mainElem}，主题"${desc}"`,mat:'泡沫仿青铜',lit:'聚焦暖光'},
+      {name:'龙凤呈祥',desc:`瑞兽神鸟环绕${mainElem}，"${desc}"发光`,mat:'泡沫浮雕+鎏金漆',lit:'内透光'},
+      {name:'纹样织锦',desc:`${mainElem}连续装饰带，描金牌匾"${desc}"`,mat:'多层PVC+UV打印',lit:'层间灯带'},
+      {name:'书卷吉祥',desc:`书卷书写${mainElem}，匾额"${desc}"`,mat:'仿古籍书卷+宣纸UV',lit:'柔光漫射'},
+      {name:'花团锦簇',desc:`${mainElem}模块花墙，剪影"${desc}"`,mat:'泡沫立体花+丝印',lit:'内透柔光'},
+      {name:'折扇宏开',desc:`折扇印${mainElem}，扇柄立体字"${desc}"`,mat:'不锈钢骨架+丝印布',lit:'侧光强调'},
+      {name:'皮影叙事',desc:`仿牛皮切割${mainElem}场景，"${desc}"幕布`,mat:'半透明亚克力+仿皮纹',lit:'背光剪影'},
+      {name:'月洞穿景',desc:`月洞门并排，${mainElem}景致，"${desc}"发光`,mat:'青砖漆+KT板',lit:'洞内柔光'},
+      {name:'聚宝盆溢',desc:`聚宝盆溢出${mainElem}，主题牌"${desc}"`,mat:'玻璃钢+金色漆',lit:'盆内暖光'},
+      {name:'鱼跃龙门',desc:`锦鲤化龙，${mainElem}点缀，"${desc}"浪花上`,mat:'铝塑板UV+泡沫鲤鱼',lit:'动态灯带'},
+      {name:'中国结艺',desc:`盘长结延伸${mainElem}结，嵌入"${desc}"`,mat:'红色亚克力管+绢布',lit:'结体透光'},
+      {name:'飞檐翘角',desc:`古建屋檐斗拱，彩绘${mainElem}，匾额"${desc}"`,mat:'木质斗拱+彩绘',lit:'暖黄洗墙灯'},
+      {name:'屏风叠翠',desc:`屏风板金箔描边${mainElem}，立体字"${desc}"`,mat:'木芯板+金箔+绢布UV',lit:'屏风间透光'},
+      {name:'剪纸层叠',desc:`多层红色PVC镂空${mainElem}，发光"${desc}"`,mat:'PVC激光镂空+亚克力',lit:'背光透射'},
+    ];
+    const prompts = designs.map((d,i) => `【${String(i+1).padStart(2,'0')} ${d.name}】正立面视角，${desc}主题横向超宽美陈，${dims}，${selectedStructure}结构，背景${selectedVenue}。${d.desc}。色彩${selectedColor}，材质${d.mat}，灯光${d.lit}。写实3D效果图，16:9，8k，正面完整展示，无透视变形。`);
+    return {prompts, designs};
+  }
+
+  function renderPrompts(prompts, designs) {
+    let html = '';
+    prompts.forEach((p,i) => {
+      html += `<div class="prompt-item">
+        <div style="font-weight:600;color:#e5c67a;margin-bottom:8px;">🏮 第${i+1}组 · ${designs[i].name}</div>
+        <div style="color:#d9d0b5;line-height:1.6;margin-bottom:12px;">${p}</div>
+        <button class="copy-btn" data-index="${i}">📋 复制提示词</button>
+      </div>`;
+    });
+    document.getElementById('promptsList').innerHTML = html;
+    document.getElementById('countDisplay').textContent = `${prompts.length}/20`;
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const idx = parseInt(this.dataset.index);
+        navigator.clipboard.writeText(prompts[idx]);
+        this.textContent = '✓ 已复制';
+        setTimeout(() => { this.textContent = '📋 复制提示词'; }, 2000);
+      });
+    });
+    document.getElementById('extraOutput').style.display = 'block';
+    document.getElementById('extraContent').innerHTML = `📦 主要元素：${Array.from(selectedElements).slice(0,10).join('、')}<br>🎨 色彩：${selectedColor} | 🔩 材质：${selectedMaterial}<br>💡 灯光：${selectedLight} + ${selectedLightGradient}`;
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', ()=>{
+    const {prompts, designs} = generatePrompts();
+    renderPrompts(prompts, designs);
+  });
+
+  refreshUI();
+})();
+</script>
+</body>
+</html>
